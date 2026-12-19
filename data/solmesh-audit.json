@@ -1,0 +1,330 @@
+{
+  "logs": [
+    {
+      "id": "aud_c77c392f-c",
+      "timestampMs": 1797701482197,
+      "actor": "OPERATOR",
+      "category": "WEBHOOK",
+      "action": "CREATE_WEBHOOK",
+      "target": "Handoff Preview Check",
+      "reason": "Subscribed webhook (min score 70)",
+      "before": null,
+      "after": {
+        "id": "wh_5237eaa9-5",
+        "targetUrl": "https://example.com/hook"
+      }
+    },
+    {
+      "id": "aud_91cfd62b-b",
+      "timestampMs": 1797701482193,
+      "actor": "OPERATOR",
+      "category": "API_KEY",
+      "action": "MINT_API_KEY",
+      "target": "Handoff Preview Check (sm_live_gS2Ht0)",
+      "reason": "Issued scoped key (sol:core, sol:launchpad, sol:deployer, stream:sse)",
+      "before": null,
+      "after": {
+        "keyId": "••••ef-0",
+        "prefix": "••••2Ht0",
+        "rpsLimit": 75
+      }
+    },
+    {
+      "id": "aud_6b85ea4f-f",
+      "timestampMs": 1797701482188,
+      "actor": "OPERATOR",
+      "category": "TENANT",
+      "action": "CREATE_TENANT",
+      "target": "Handoff Preview Check",
+      "reason": "Onboarded on PRO ($149/mo)",
+      "before": null,
+      "after": {
+        "id": "ten_6baaceda",
+        "tier": "PRO",
+        "monthlyPriceUsd": 149
+      }
+    },
+    {
+      "id": "aud_af74625a-4",
+      "timestampMs": 1797701453126,
+      "actor": "OPERATOR",
+      "category": "TENANT",
+      "action": "DELETE_TENANT",
+      "target": "Handoff Preview Check",
+      "reason": "Removed tenant and cascaded API keys/webhooks",
+      "before": {
+        "id": "ten_a40afa26",
+        "tier": "PRO"
+      },
+      "after": null
+    },
+    {
+      "id": "aud_a508f16f-2",
+      "timestampMs": 1797701430940,
+      "actor": "OPERATOR",
+      "category": "WEBHOOK",
+      "action": "CREATE_WEBHOOK",
+      "target": "Handoff Preview Check",
+      "reason": "Subscribed webhook (min score 70)",
+      "before": null,
+      "after": {
+        "id": "wh_cb1749eb-5",
+        "targetUrl": "https://example.com/hook"
+      }
+    },
+    {
+      "id": "aud_099937d8-3",
+      "timestampMs": 1797701430936,
+      "actor": "OPERATOR",
+      "category": "API_KEY",
+      "action": "MINT_API_KEY",
+      "target": "Handoff Preview Check (sm_live_qq3z5e)",
+      "reason": "Issued scoped key (sol:core, sol:launchpad, sol:deployer, stream:sse)",
+      "before": null,
+      "after": {
+        "keyId": "••••9f-1",
+        "prefix": "••••3z5e",
+        "rpsLimit": 75
+      }
+    },
+    {
+      "id": "aud_58e5bcd8-1",
+      "timestampMs": 1797701430931,
+      "actor": "OPERATOR",
+      "category": "TENANT",
+      "action": "CREATE_TENANT",
+      "target": "Handoff Preview Check",
+      "reason": "Onboarded on PRO ($149/mo)",
+      "before": null,
+      "after": {
+        "id": "ten_a40afa26",
+        "tier": "PRO",
+        "monthlyPriceUsd": 149
+      }
+    },
+    {
+      "id": "aud_67f90539-1",
+      "timestampMs": 1797696948194,
+      "actor": "OPERATOR",
+      "category": "VAULT",
+      "action": "EXPORT_VAULT",
+      "target": "vault",
+      "reason": "Sealed 2 RPC pool/registry node(s), router config, and 0 channel key(s)",
+      "before": null,
+      "after": {
+        "sealedCount": 2,
+        "registryCount": 2,
+        "channelSecretCount": 0
+      }
+    },
+    {
+      "id": "aud_23ced34b-3",
+      "timestampMs": 1797696937037,
+      "actor": "OPERATOR",
+      "category": "VAULT",
+      "action": "EXPORT_VAULT",
+      "target": "vault",
+      "reason": "Sealed 2 RPC pool/registry node(s), router config, and 0 channel key(s)",
+      "before": null,
+      "after": {
+        "sealedCount": 2,
+        "registryCount": 2,
+        "channelSecretCount": 0
+      }
+    },
+    {
+      "id": "aud_ce102acf-e",
+      "timestampMs": 1797696692277,
+      "actor": "OPERATOR",
+      "category": "INDEXER",
+      "action": "RUN_SYSTEM_AUDIT",
+      "target": "SOL-MESH",
+      "reason": "Health 84/100 (0 critical, 2 warning, 2 pass)",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "aud_5e40164c-2",
+      "timestampMs": 1797696634164,
+      "actor": "OPERATOR",
+      "category": "VAULT",
+      "action": "IMPORT_VAULT",
+      "target": "vault",
+      "reason": "Imported 0 encrypted connector(s)",
+      "before": null,
+      "after": {
+        "importedCount": 0,
+        "mappedProviders": []
+      }
+    },
+    {
+      "id": "aud_75afce4c-0",
+      "timestampMs": 1797696398339,
+      "actor": "OPERATOR",
+      "category": "PATCH",
+      "action": "ROLLBACK_PATCH_V1",
+      "target": "Smoke Test Drift Patch",
+      "reason": "Reverted patch pch_acad253f to previous snapshot",
+      "before": {
+        "policy": "SMART_BALANCED"
+      },
+      "after": {
+        "policy": "SMART_BALANCED"
+      }
+    },
+    {
+      "id": "aud_0b0a6762-f",
+      "timestampMs": 1797696393543,
+      "actor": "OPERATOR",
+      "category": "PATCH",
+      "action": "APPLY_PATCH_V1",
+      "target": "Smoke Test Drift Patch",
+      "reason": "Applied from Audit & Patches console",
+      "before": {
+        "diffCount": 1,
+        "routerPolicy": "SMART_BALANCED"
+      },
+      "after": {
+        "patchId": "pch_acad253f",
+        "routerPolicy": "SMART_BALANCED",
+        "changes": [
+          {
+            "path": "router.maxSlotDrift",
+            "before": "6",
+            "after": "8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aud_d2edb0f1-5",
+      "timestampMs": 1797696384222,
+      "actor": "OPERATOR",
+      "category": "INDEXER",
+      "action": "RUN_SYSTEM_AUDIT",
+      "target": "SOL-MESH",
+      "reason": "Health 84/100 (0 critical, 2 warning, 2 pass)",
+      "before": null,
+      "after": null
+    }
+  ],
+  "patches": [
+    {
+      "id": "pch_acad253f",
+      "version": 1,
+      "title": "Smoke Test Drift Patch",
+      "reason": "Applied from Audit & Patches console",
+      "actor": "OPERATOR",
+      "createdAtMs": 1797696393543,
+      "rolledBackAtMs": 1797696398339,
+      "beforeSnapshot": {
+        "routerConfig": {
+          "policy": "SMART_BALANCED",
+          "maxSlotDrift": 6,
+          "hedgeDelayMs": 180,
+          "requestTimeoutMs": 4000,
+          "maxRetries": 3,
+          "slotPollIntervalMs": 5000,
+          "reconcileIntervalMin": 15,
+          "pumpDiscoveryEnabled": false,
+          "discoveryConcurrency": 3
+        },
+        "providerTunings": [
+          {
+            "id": "rpc-9-publicnode",
+            "label": "RPC #9 · PublicNode Backup",
+            "role": "FAILOVER_BURST",
+            "priorityWeight": 15,
+            "rpsLimit": 10,
+            "hardBudgetCutoffPct": 100,
+            "enabled": true,
+            "blockedMethods": [
+              "getProgramAccounts"
+            ]
+          },
+          {
+            "id": "rpc-10-mainnet-fallback",
+            "label": "RPC #10 · Solana Mainnet Fallback",
+            "role": "FAILOVER_BURST",
+            "priorityWeight": 10,
+            "rpsLimit": 10,
+            "hardBudgetCutoffPct": 100,
+            "enabled": true,
+            "blockedMethods": [
+              "getProgramAccounts"
+            ]
+          }
+        ],
+        "scoringWeights": {
+          "authorityMax": 30,
+          "holderMax": 25,
+          "deployerMax": 20,
+          "momentumMax": 15,
+          "freshnessMax": 10
+        }
+      },
+      "afterSnapshot": {
+        "routerConfig": {
+          "policy": "SMART_BALANCED",
+          "maxSlotDrift": 8,
+          "hedgeDelayMs": 180,
+          "requestTimeoutMs": 4000,
+          "maxRetries": 3,
+          "slotPollIntervalMs": 5000,
+          "reconcileIntervalMin": 15,
+          "pumpDiscoveryEnabled": false,
+          "discoveryConcurrency": 3
+        },
+        "providerTunings": [
+          {
+            "id": "rpc-9-publicnode",
+            "label": "RPC #9 · PublicNode Backup",
+            "role": "FAILOVER_BURST",
+            "priorityWeight": 15,
+            "rpsLimit": 10,
+            "hardBudgetCutoffPct": 100,
+            "enabled": true,
+            "blockedMethods": [
+              "getProgramAccounts"
+            ]
+          },
+          {
+            "id": "rpc-10-mainnet-fallback",
+            "label": "RPC #10 · Solana Mainnet Fallback",
+            "role": "FAILOVER_BURST",
+            "priorityWeight": 10,
+            "rpsLimit": 10,
+            "hardBudgetCutoffPct": 100,
+            "enabled": true,
+            "blockedMethods": [
+              "getProgramAccounts"
+            ]
+          }
+        ],
+        "scoringWeights": {
+          "authorityMax": 30,
+          "holderMax": 25,
+          "deployerMax": 20,
+          "momentumMax": 15,
+          "freshnessMax": 10
+        }
+      },
+      "diffLines": [
+        {
+          "path": "router.maxSlotDrift",
+          "before": "6",
+          "after": "8"
+        }
+      ]
+    }
+  ],
+  "overrides": [],
+  "scoringWeights": {
+    "authorityMax": 30,
+    "holderMax": 25,
+    "deployerMax": 20,
+    "momentumMax": 15,
+    "freshnessMax": 10
+  },
+  "nextVersion": 2
+}

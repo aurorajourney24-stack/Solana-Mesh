@@ -1,0 +1,242 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Global Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'aurora.journey24@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'createdAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.createdAt is timestamp;
+    }
+
+    function isValidTenant(data) {
+      return data.keys().hasAll([
+          'tenantId', 'ownerUid', 'name', 'tier',
+          'creditsRemaining', 'creditsUsedMonth', 'monthlyPriceUsd',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'tenantId', 'ownerUid', 'name', 'tier',
+          'creditsRemaining', 'creditsUsedMonth', 'monthlyPriceUsd',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.tenantId)
+        && isValidId(data.ownerUid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.tier in ['FREE', 'STARTER', 'FOUNDING_BETA', 'PRO', 'SCALE', 'ENTERPRISE']
+        && data.creditsRemaining is number && data.creditsRemaining >= 0
+        && data.creditsUsedMonth is number && data.creditsUsedMonth >= 0
+        && data.monthlyPriceUsd is number && data.monthlyPriceUsd >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRouterConfig(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'policy', 'maxSlotDrift', 'hedgeDelayMs',
+          'requestTimeoutMs', 'maxRetries', 'slotPollIntervalMs',
+          'reconcileIntervalMin', 'pumpDiscoveryEnabled', 'discoveryConcurrency',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid', 'policy', 'maxSlotDrift', 'hedgeDelayMs',
+          'requestTimeoutMs', 'maxRetries', 'slotPollIntervalMs',
+          'reconcileIntervalMin', 'pumpDiscoveryEnabled', 'discoveryConcurrency',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerUid)
+        && data.policy in ['SMART_BALANCED', 'LOWEST_LATENCY', 'CHEAPEST_PER_METHOD', 'HEDGED_PARALLEL', 'STRICT_PRIORITY']
+        && data.maxSlotDrift is number && data.maxSlotDrift >= 1 && data.maxSlotDrift <= 100
+        && data.hedgeDelayMs is number && data.hedgeDelayMs >= 40 && data.hedgeDelayMs <= 2000
+        && data.requestTimeoutMs is number && data.requestTimeoutMs >= 500 && data.requestTimeoutMs <= 15000
+        && data.maxRetries is number && data.maxRetries >= 0 && data.maxRetries <= 5
+        && data.slotPollIntervalMs is number && data.slotPollIntervalMs >= 2000 && data.slotPollIntervalMs <= 30000
+        && data.reconcileIntervalMin is number && data.reconcileIntervalMin >= 1 && data.reconcileIntervalMin <= 1440
+        && data.pumpDiscoveryEnabled is bool
+        && data.discoveryConcurrency is number && data.discoveryConcurrency >= 1 && data.discoveryConcurrency <= 16
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAsset(data) {
+      return data.keys().hasAll([
+          'assetId', 'ownerUid', 'symbol', 'compositeScore',
+          'mintAuthorityRevoked', 'freezeAuthorityRevoked',
+          'top10HolderPct', 'deployerRiskTier', 'slotIndexed',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'assetId', 'ownerUid', 'symbol', 'compositeScore',
+          'mintAuthorityRevoked', 'freezeAuthorityRevoked',
+          'top10HolderPct', 'deployerRiskTier', 'slotIndexed',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.assetId)
+        && isValidId(data.ownerUid)
+        && data.symbol is string && data.symbol.size() >= 1 && data.symbol.size() <= 32
+        && data.compositeScore is number && data.compositeScore >= 0 && data.compositeScore <= 100
+        && data.mintAuthorityRevoked is bool
+        && data.freezeAuthorityRevoked is bool
+        && data.top10HolderPct is number && data.top10HolderPct >= 0 && data.top10HolderPct <= 100
+        && data.deployerRiskTier in ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL', 'UNKNOWN']
+        && data.slotIndexed is number && data.slotIndexed >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOverride(data) {
+      return data.keys().hasAll(['assetId', 'ownerUid', 'flag', 'note', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['assetId', 'ownerUid', 'flag', 'note', 'createdAt', 'updatedAt'])
+        && isValidId(data.assetId)
+        && isValidId(data.ownerUid)
+        && data.flag in ['VERIFIED', 'PINNED', 'WATCHLIST', 'FLAGGED_RISK', 'BLOCKED']
+        && data.note is string && data.note.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && (isAdmin() || request.auth.uid == adminUid);
+      allow list: if isAdmin();
+      allow create: if isBootstrappedAdmin()
+        && isValidId(adminUid)
+        && isValidAdminUser(incoming())
+        && incoming().uid == adminUid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isBootstrappedAdmin() && isValidId(adminUid) && adminUid != request.auth.uid;
+    }
+
+    match /solmesh_tenants/{tenantId} {
+      allow get: if isAdmin() && isValidId(tenantId);
+      allow list: if isAdmin() && existing().ownerUid is string;
+      allow create: if isAdmin()
+        && isValidId(tenantId)
+        && isValidTenant(incoming())
+        && incoming().tenantId == tenantId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(tenantId)
+        && isValidTenant(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().tenantId == existing().tenantId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'tier', 'creditsRemaining', 'creditsUsedMonth', 'monthlyPriceUsd', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(tenantId);
+    }
+
+    match /solmesh_router_config/{configId} {
+      allow get: if isAdmin() && isValidId(configId);
+      allow list: if isAdmin() && existing().ownerUid is string;
+      allow create: if isAdmin()
+        && isValidId(configId)
+        && isValidRouterConfig(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(configId)
+        && isValidRouterConfig(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'policy', 'maxSlotDrift', 'hedgeDelayMs', 'requestTimeoutMs',
+          'maxRetries', 'slotPollIntervalMs', 'reconcileIntervalMin',
+          'pumpDiscoveryEnabled', 'discoveryConcurrency', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(configId);
+    }
+
+    match /solmesh_assets/{assetId} {
+      allow get: if isAdmin() && isValidId(assetId);
+      allow list: if isAdmin() && existing().ownerUid is string;
+      allow create: if isAdmin()
+        && isValidId(assetId)
+        && isValidAsset(incoming())
+        && incoming().assetId == assetId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(assetId)
+        && isValidAsset(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().assetId == existing().assetId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'symbol', 'compositeScore', 'mintAuthorityRevoked', 'freezeAuthorityRevoked',
+          'top10HolderPct', 'deployerRiskTier', 'slotIndexed', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(assetId);
+    }
+
+    match /solmesh_overrides/{assetId} {
+      allow get: if isAdmin() && isValidId(assetId);
+      allow list: if isAdmin() && existing().ownerUid is string;
+      allow create: if isAdmin()
+        && isValidId(assetId)
+        && isValidOverride(incoming())
+        && incoming().assetId == assetId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(assetId)
+        && isValidOverride(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().assetId == existing().assetId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'flag', 'note', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(assetId);
+    }
+  }
+}

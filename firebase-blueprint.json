@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted operator UID registered in Firestore admins collection.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "TenantSnapshot": {
+      "title": "TenantSnapshot",
+      "description": "Non-secret commercial tenant metadata synced to Firestore for cross-deployment persistence.",
+      "type": "object",
+      "properties": {
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tier": { "type": "string", "enum": ["FREE", "STARTER", "FOUNDING_BETA", "PRO", "SCALE", "ENTERPRISE"] },
+        "creditsRemaining": { "type": "number" },
+        "creditsUsedMonth": { "type": "number" },
+        "monthlyPriceUsd": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tenantId", "ownerUid", "name", "tier", "creditsRemaining", "creditsUsedMonth", "monthlyPriceUsd", "createdAt", "updatedAt"]
+    },
+    "RouterConfigSnapshot": {
+      "title": "RouterConfigSnapshot",
+      "description": "Non-secret multi-RPC routing policy configuration snapshot.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "policy": { "type": "string", "enum": ["SMART_BALANCED", "LOWEST_LATENCY", "CHEAPEST_PER_METHOD", "HEDGED_PARALLEL", "STRICT_PRIORITY"] },
+        "maxSlotDrift": { "type": "number" },
+        "hedgeDelayMs": { "type": "number" },
+        "requestTimeoutMs": { "type": "number" },
+        "maxRetries": { "type": "number" },
+        "slotPollIntervalMs": { "type": "number" },
+        "reconcileIntervalMin": { "type": "number" },
+        "pumpDiscoveryEnabled": { "type": "boolean" },
+        "discoveryConcurrency": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "policy", "maxSlotDrift", "hedgeDelayMs", "requestTimeoutMs", "maxRetries", "slotPollIntervalMs", "reconcileIntervalMin", "pumpDiscoveryEnabled", "discoveryConcurrency", "createdAt", "updatedAt"]
+    },
+    "AssetSnapshot": {
+      "title": "AssetSnapshot",
+      "description": "Option-A derivative Solana token intelligence summary.",
+      "type": "object",
+      "properties": {
+        "assetId": { "type": "string", "minLength": 20, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "symbol": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "compositeScore": { "type": "number" },
+        "mintAuthorityRevoked": { "type": "boolean" },
+        "freezeAuthorityRevoked": { "type": "boolean" },
+        "top10HolderPct": { "type": "number" },
+        "deployerRiskTier": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL", "UNKNOWN"] },
+        "slotIndexed": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assetId", "ownerUid", "symbol", "compositeScore", "mintAuthorityRevoked", "freezeAuthorityRevoked", "top10HolderPct", "deployerRiskTier", "slotIndexed", "createdAt", "updatedAt"]
+    },
+    "AuditOverrideSnapshot": {
+      "title": "AuditOverrideSnapshot",
+      "description": "Operator-curated asset verification or block override.",
+      "type": "object",
+      "properties": {
+        "assetId": { "type": "string", "minLength": 20, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "flag": { "type": "string", "enum": ["VERIFIED", "PINNED", "WATCHLIST", "FLAGGED_RISK", "BLOCKED"] },
+        "note": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assetId", "ownerUid", "flag", "note", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Operator admin membership directory."
+    },
+    "/solmesh_tenants/{tenantId}": {
+      "schema": { "$ref": "#/entities/TenantSnapshot" },
+      "description": "Persisted commercial tenant metadata (no secrets or raw API keys)."
+    },
+    "/solmesh_router_config/{configId}": {
+      "schema": { "$ref": "#/entities/RouterConfigSnapshot" },
+      "description": "Persisted multi-RPC routing policy config."
+    },
+    "/solmesh_assets/{assetId}": {
+      "schema": { "$ref": "#/entities/AssetSnapshot" },
+      "description": "Synced Option-A derivative Solana token intelligence records."
+    },
+    "/solmesh_overrides/{assetId}": {
+      "schema": { "$ref": "#/entities/AuditOverrideSnapshot" },
+      "description": "Operator asset override flags and notes."
+    }
+  }
+}

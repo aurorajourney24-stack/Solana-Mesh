@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "routerConfig": {
+    "policy": "SMART_BALANCED",
+    "maxSlotDrift": 6,
+    "hedgeDelayMs": 180,
+    "requestTimeoutMs": 4000,
+    "maxRetries": 3,
+    "slotPollIntervalMs": 5000,
+    "reconcileIntervalMin": 15,
+    "pumpDiscoveryEnabled": false,
+    "discoveryConcurrency": 3
+  },
+  "providers": [],
+  "canonicalEvents": [
+    {
+      "chain_id": "solana",
+      "asset_id": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "source_module": "sol:core",
+      "event_type": "LIQUIDITY_SNAPSHOT",
+      "slot": 483441254,
+      "block_time": 1797691789,
+      "signature": "4ZegK7MDX6ueeKRJjXz2LCkrCVVTewoLPfoKQ1hekJgpmuScCs3BHsEiivqHZjqD6h8EJU7FVszaB8HJ2SQC96Q7",
+      "instruction_index": 0,
+      "actor_wallet": "unknown",
+      "amount_native": 0,
+      "amount_token": 6861485318.05266,
+      "protocol_meta": {
+        "owner_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "bonding_curve_address": null,
+        "migrated": false
+      }
+    },
+    {
+      "chain_id": "solana",
+      "asset_id": "So11111111111111111111111111111111111111112",
+      "source_module": "sol:core",
+      "event_type": "LIQUIDITY_SNAPSHOT",
+      "slot": 483440953,
+      "block_time": 1797691724,
+      "signature": "GtKBzbrVhs9bkYjTaotun5beVBJZatSCYyNmT8rEmXZwNzLvvVD149HjaLF49jHFTSM865jzxP2c4LypdL1JeN9",
+      "instruction_index": 0,
+      "actor_wallet": "unknown",
+      "amount_native": 0,
+      "amount_token": 0,
+      "protocol_meta": {
+        "owner_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "bonding_curve_address": null,
+        "migrated": false
+      }
+    }
+  ],
+  "assets": [
+    {
+      "chain_id": "solana",
+      "asset_id": "So11111111111111111111111111111111111111112",
+      "symbol": "WSOL",
+      "name": "Wrapped SOL",
+      "decimals": 9,
+      "total_supply": "0",
+      "ui_supply": 0,
+      "mint_authority": null,
+      "freeze_authority": null,
+      "mint_authority_revoked": true,
+      "freeze_authority_revoked": true,
+      "top10_holder_pct": 0,
+      "top20_holder_pct": 0,
+      "largest_holder_pct": 0,
+      "hhi_index": 0,
+      "holder_sample_count": 0,
+      "top_holders": [],
+      "bonding_curve_pct": null,
+      "virtual_sol_reserves": null,
+      "virtual_token_reserves": null,
+      "implied_spot_price_sol": null,
+      "graduation_target_sol": 85,
+      "deployer_wallet": null,
+      "deployer_prior_mints": 0,
+      "deployer_risk_tier": "UNKNOWN",
+      "composite_score": 86,
+      "score_breakdown": {
+        "authoritySafety": 30,
+        "authorityMax": 30,
+        "holderDistribution": 25,
+        "holderMax": 25,
+        "deployerReputation": 13,
+        "deployerMax": 20,
+        "curveMomentum": 8,
+        "curveMax": 15,
+        "dataFreshness": 10,
+        "freshnessMax": 10,
+        "riskFlags": []
+      },
+      "slot_indexed": 483440953,
+      "commitment": "confirmed",
+      "source_provider": "Solana Mainnet Public (Diagnostic)",
+      "updated_at_ms": 1797691724313,
+      "protocol_meta": {
+        "owner_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "bonding_curve_address": null,
+        "migrated": false
+      }
+    },
+    {
+      "chain_id": "solana",
+      "asset_id": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "decimals": 6,
+      "total_supply": "6861485318052660",
+      "ui_supply": 6861485318.0527,
+      "mint_authority": null,
+      "freeze_authority": null,
+      "mint_authority_revoked": true,
+      "freeze_authority_revoked": true,
+      "top10_holder_pct": 0,
+      "top20_holder_pct": 0,
+      "largest_holder_pct": 0,
+      "hhi_index": 0,
+      "holder_sample_count": 0,
+      "top_holders": [],
+      "bonding_curve_pct": null,
+      "virtual_sol_reserves": null,
+      "virtual_token_reserves": null,
+      "implied_spot_price_sol": null,
+      "graduation_target_sol": 85,
+      "deployer_wallet": null,
+      "deployer_prior_mints": 0,
+      "deployer_risk_tier": "UNKNOWN",
+      "composite_score": 74,
+      "score_breakdown": {
+        "authoritySafety": 30,
+        "authorityMax": 30,
+        "holderDistribution": 13,
+        "holderMax": 25,
+        "deployerReputation": 13,
+        "deployerMax": 20,
+        "curveMomentum": 8,
+        "curveMax": 15,
+        "dataFreshness": 10,
+        "freshnessMax": 10,
+        "riskFlags": [
+          "HOLDER_DATA_UNAVAILABLE"
+        ]
+      },
+      "slot_indexed": 483441254,
+      "commitment": "confirmed",
+      "source_provider": "Solana Mainnet Public (Diagnostic)",
+      "updated_at_ms": 1797691789022,
+      "protocol_meta": {
+        "owner_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "bonding_curve_address": null,
+        "migrated": false
+      }
+    }
+  ],
+  "deployers": [],
+  "tenants": [
+    {
+      "id": "ten_067e62c4",
+      "name": "Quant Verification Desk",
+      "tier": "PRO",
+      "credits_remaining": 399999,
+      "credits_used_month": 1,
+      "monthly_price_usd": 149,
+      "byok_encrypted_slots": [],
+      "created_at_ms": 1797691725295
+    },
+    {
+      "id": "ten_6baaceda",
+      "name": "Handoff Preview Check",
+      "tier": "PRO",
+      "credits_remaining": 400000,
+      "credits_used_month": 0,
+      "monthly_price_usd": 149,
+      "byok_encrypted_slots": [],
+      "created_at_ms": 1797701482188
+    }
+  ],
+  "apiKeys": [
+    {
+      "key_id": "key_b829efbc-9",
+      "tenant_id": "ten_067e62c4",
+      "tenant_name": "Quant Verification Desk",
+      "key_prefix": "sm_live_mYASJN",
+      "key_hash_sha256": "a28eeffc5b5c95182929588c78459b8c929ccb68b32c5401846fb19aef863414",
+      "allowed_chains": [
+        "solana"
+      ],
+      "allowed_modules": [
+        "sol:core",
+        "sol:launchpad",
+        "sol:deployer",
+        "stream:sse"
+      ],
+      "rps_limit": 75,
+      "is_active": true,
+      "created_at_ms": 1797691725378,
+      "last_used_ms": 1797691725596
+    },
+    {
+      "key_id": "key_eaff05ef-0",
+      "tenant_id": "ten_6baaceda",
+      "tenant_name": "Handoff Preview Check",
+      "key_prefix": "sm_live_gS2Ht0",
+      "key_hash_sha256": "1466d535134a1d3db9d296c69fbf9527a18fab632d55edda2edb8f8ab792970a",
+      "allowed_chains": [
+        "solana"
+      ],
+      "allowed_modules": [
+        "sol:core",
+        "sol:launchpad",
+        "sol:deployer",
+        "stream:sse"
+      ],
+      "rps_limit": 75,
+      "is_active": true,
+      "created_at_ms": 1797701482193,
+      "last_used_ms": null
+    }
+  ],
+  "creditLedger": [
+    {
+      "id": "cl_7ec7d6a0-c35",
+      "tenant_id": "ten_6baaceda",
+      "delta_credits": 0,
+      "reason": "Initial PRO plan grant",
+      "payment_ref": "plan_PRO",
+      "created_at_ms": 1797701482188
+    },
+    {
+      "id": "cl_afcba40e-b83",
+      "tenant_id": "ten_067e62c4",
+      "delta_credits": -1,
+      "reason": "API /api/v1/assets/pulse",
+      "payment_ref": "req_7f99e5e4-0aa",
+      "created_at_ms": 1797691725596
+    },
+    {
+      "id": "cl_fdededcf-9ae",
+      "tenant_id": "ten_067e62c4",
+      "delta_credits": 0,
+      "reason": "Initial PRO plan grant",
+      "payment_ref": "plan_PRO",
+      "created_at_ms": 1797691725295
+    }
+  ],
+  "usageLogs": [
+    {
+      "id": "ul_083e5c9f-37a",
+      "tenant_id": "ten_067e62c4",
+      "key_id": "key_b829efbc-9",
+      "endpoint": "/api/v1/assets/pulse",
+      "assets_queried": 1,
+      "metrics_requested": [
+        "score",
+        "authority_safe",
+        "top10_pct",
+        "risk_flags"
+      ],
+      "credit_cost": 1,
+      "cache_status": "HIT",
+      "upstream_provider": "mesh-warm-db",
+      "latency_ms": 1,
+      "status_code": 200,
+      "slot_served": 483440953,
+      "timestamp_ms": 1797691725596
+    }
+  ],
+  "webhookSubscriptions": [
+    {
+      "id": "wh_5237eaa9-5",
+      "tenant_id": "ten_6baaceda",
+      "target_url": "https://example.com/hook",
+      "signing_secret_prefix": "whsec_g1haII",
+      "signing_secret_encrypted": "{\"ivHex\":\"3b07989e37c6b091cdfd7904\",\"tagHex\":\"f22a7863981b81e1ceefab5aa8f1ecaf\",\"ciphertextHex\":\"19766d8f7d51f1a96744978f18f478bc5dc8edec6277b3ca72f505e5b2a91206cb141736db2d\"}",
+      "chain_id": "solana",
+      "asset_watchlist": [],
+      "min_composite_score": 70,
+      "require_mint_revoked": true,
+      "require_freeze_revoked": false,
+      "max_top10_pct": 100,
+      "is_active": true,
+      "created_at_ms": 1797701482197
+    }
+  ],
+  "webhookDeliveries": []
+}

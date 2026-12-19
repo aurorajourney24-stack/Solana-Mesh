@@ -1,0 +1,6 @@
+{
+  "name": "SOL-MESH",
+  "description": "Commercial Multi-RPC Routing, Option-A Derivative Indexing, and Metered Data API Engine for Solana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

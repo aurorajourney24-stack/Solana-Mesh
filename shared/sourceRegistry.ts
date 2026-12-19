@@ -1,0 +1,568 @@
+export type SourceCategory =
+  | 'RPC_POOL'
+  | 'ON_CHAIN'
+  | 'DEX_FORENSICS'
+  | 'SOCIAL_NARRATIVE'
+  | 'EXECUTION_MEV'
+  | 'AI_ALERTS'
+  | 'PUBLIC_DISCOVERY';
+
+export type SourceAuthMode =
+  | 'RPC_URL'
+  | 'PUBLIC_REST'
+  | 'WSS'
+  | 'HTTPS_KEY'
+  | 'LOCAL_SIGNER';
+
+export type SourceFormulationRole =
+  | 'FAILOVER_RPC'
+  | 'AUTHORITY_FORENSICS'
+  | 'LIQUIDITY_MOMENTUM'
+  | 'HOLDER_CONCENTRATION'
+  | 'DISCOVERY_FEED'
+  | 'SMART_MONEY'
+  | 'SOCIAL_VELOCITY'
+  | 'EXECUTION_RELAY'
+  | 'NARRATIVE_AI'
+  | 'GOVERNANCE';
+
+export interface DataSourceSpec {
+  id: string;
+  category: SourceCategory;
+  name: string;
+  envVar?: string;
+  endpoint: string;
+  authMode: SourceAuthMode;
+  preWiredPublic?: boolean;
+  lockedEnvOnly?: boolean;
+  usedInScoring: boolean;
+  formulationRole: SourceFormulationRole;
+  formulationNote: string;
+  slotIndex?: number;
+  catalogId?: string;
+}
+
+export const SOURCE_CATEGORY_LABELS: Record<SourceCategory, string> = {
+  RPC_POOL: 'Solana RPC Failover Pool',
+  ON_CHAIN: 'On-Chain Feeds',
+  DEX_FORENSICS: 'DEX & Forensics',
+  SOCIAL_NARRATIVE: 'Social & Narrative Harvesting',
+  EXECUTION_MEV: 'Execution & MEV Relays',
+  AI_ALERTS: 'AI & Alerts',
+  PUBLIC_DISCOVERY: 'Public Discovery Scrape Feeds',
+};
+
+export const DATA_SOURCE_REGISTRY: DataSourceSpec[] = [
+  // 1. Solana RPC Failover Pool (10 slots)
+  {
+    id: 'rpc-1-digital-energy',
+    slotIndex: 1,
+    catalogId: 'digital-energy',
+    category: 'RPC_POOL',
+    name: 'RPC #1 · Digital Energy',
+    envVar: 'SOLANA_RPC_URL_1',
+    endpoint: 'https://rpc.digitalenergy.io',
+    authMode: 'RPC_URL',
+    usedInScoring: true,
+    formulationRole: 'FAILOVER_RPC',
+    formulationNote: 'Primary dedicated slot-coherent reads (mint, supply, holders).',
+  },
+  {
+    id: 'rpc-2-helius',
+    slotIndex: 2,
+    catalogId: 'helius',
+    category: 'RPC_POOL',
+    name: 'RPC #2 · Helius Dedicated',
+    envVar: 'SOLANA_RPC_URL_2',
+    endpoint: 'https://mainnet.helius-rpc.com',
+    authMode: 'RPC_URL',
+    usedInScoring: true,
+    formulationRole: 'FAILOVER_RPC',
+    formulationNote: 'High-throughput dedicated lane with DAS/archive & staked send.',
+  },
+  {
+    id: 'rpc-3-chainstack',
+    slotIndex: 3,
+    catalogId: 'chainstack',
+    category: 'RPC_POOL',
+    name: 'RPC #3 · Chainstack Edge',
+    envVar: 'SOLANA_RPC_URL_3',
+    endpoint: 'https://solana-mainnet.core.chainstack.com',
+    authMode: 'RPC_URL',
+    usedInScoring: true,
+    formulationRole: 'FAILOVER_RPC',
+    formulationNote: 'Flat-RU edge node suited for heavy getProgramAccounts sweeps.',
+  },
+  {
+    id: 'rpc-4-vibe-station',
+    slotIndex: 4,
+    catalogId: 'solana-vibe-station',
+    category: 'RPC_POOL',
+    name: 'RPC #4 · Solana Vibe Station',
+    envVar: 'SOLANA_RPC_URL_4',
+    endpoint: 'https://rpc.solanavibestation.com',
+    authMode: 'RPC_URL',
+    usedInScoring: true,
+    formulationRole: 'FAILOVER_RPC',
+    formulationNote: 'Dedicated Solana-native low-latency failover lane.',
+  },
+  {
+    id: 'rpc-5-alchemy',
+    slotIndex: 5,
+    catalogId: 'alchemy',
+    category: 'RPC_POOL',
+    name: 'RPC #5 · Alchemy Mainnet',
+    envVar: 'SOLANA_RPC_URL_5',
+    endpoint: 'https://solana-mainnet.g.alchemy.com/v2',
+    authMode: 'RPC_URL',
+    usedInScoring: true,
+    formulationRole: 'FAILOVER_RPC',
+    formulationNote: 'CU-metered reads and genesis archive verification.',
+  },
+  {
+    id: 'rpc-6-quicknode',
+    slotIndex: 6,
+    catalogId: 'quicknode',
+    category: 'RPC_POOL',
+    name: 'RPC #6 · QuickNode Fast',
+    envVar: 'SOLANA_RPC_URL_6',
+    endpoint: 'https://your-node.solana-mainnet.quiknode.pro',
+    authMode: 'RPC_URL',
+    usedInScoring: true,
+    formulationRole: 'FAILOVER_RPC',
+    formulationNote: 'Global fast-read lane for hedged parallel consensus.',
+  },
+  {
+    id: 'rpc-7-carbium',
+    slotIndex: 7,
+    catalogId: 'carbium',
+    category: 'RPC_POOL',
+    name: 'RPC #7 · Carbium RPC',
+    envVar: 'SOLANA_RPC_URL_7',
+    endpoint: 'https://rpc.carbium.io',
+    authMode: 'RPC_URL',
+    usedInScoring: true,
+    formulationRole: 'FAILOVER_RPC',
+    formulationNote: 'Dedicated secondary failover and consensus quorum check.',
+  },
+  {
+    id: 'rpc-8-fluxrpc',
+    slotIndex: 8,
+    catalogId: 'fluxrpc',
+    category: 'RPC_POOL',
+    name: 'RPC #8 · FluxRPC High-TPS',
+    envVar: 'SOLANA_RPC_URL_8',
+    endpoint: 'https://eu.rpc.fluxbeam.xyz',
+    authMode: 'RPC_URL',
+    usedInScoring: true,
+    formulationRole: 'FAILOVER_RPC',
+    formulationNote: 'EU high-TPS regional failover and latency hedging.',
+  },
+  {
+    id: 'rpc-9-publicnode',
+    slotIndex: 9,
+    catalogId: 'dedicated-custom',
+    category: 'RPC_POOL',
+    name: 'RPC #9 · PublicNode Backup',
+    envVar: 'SOLANA_RPC_URL_9',
+    endpoint: 'https://solana-rpc.publicnode.com',
+    authMode: 'RPC_URL',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'FAILOVER_RPC',
+    formulationNote: 'Pre-wired public backup node for slot consensus and diagnostic reads.',
+  },
+  {
+    id: 'rpc-10-mainnet-fallback',
+    slotIndex: 10,
+    catalogId: 'dedicated-custom',
+    category: 'RPC_POOL',
+    name: 'RPC #10 · Solana Mainnet Fallback',
+    envVar: 'SOLANA_RPC_URL_10',
+    endpoint: 'https://api.mainnet-beta.solana.com',
+    authMode: 'RPC_URL',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'FAILOVER_RPC',
+    formulationNote: 'Pre-wired official mainnet-beta fallback for diagnostic verification.',
+  },
+
+  // 2. On-Chain Feeds (9 channels)
+  {
+    id: 'onchain-pumpportal',
+    category: 'ON_CHAIN',
+    name: 'PumpPortal Live Launch Firehose',
+    envVar: 'PUMPPORTAL_API_KEY',
+    endpoint: 'wss://pumpportal.fun/api/data',
+    authMode: 'WSS',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'DISCOVERY_FEED',
+    formulationNote: 'Free subscribeNewToken & subscribeMigration stream into indexer.',
+  },
+  {
+    id: 'onchain-helius-das',
+    category: 'ON_CHAIN',
+    name: 'Helius Enhanced & DAS Indexer',
+    envVar: 'HELIUS_API_KEY',
+    endpoint: 'https://api.helius.xyz/v0',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: true,
+    formulationRole: 'HOLDER_CONCENTRATION',
+    formulationNote: 'Parsed tx metadata & DAS token metadata enrichment when keyed.',
+  },
+  {
+    id: 'onchain-birdeye',
+    category: 'ON_CHAIN',
+    name: 'Birdeye On-Chain Token Analytics',
+    envVar: 'BIRDEYE_API_KEY',
+    endpoint: 'https://public-api.birdeye.so',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: true,
+    formulationRole: 'LIQUIDITY_MOMENTUM',
+    formulationNote: 'Holder count, price & volume cross-check into momentum score.',
+  },
+  {
+    id: 'onchain-solscan',
+    category: 'ON_CHAIN',
+    name: 'Solscan Pro v2 Indexer',
+    envVar: 'SOLSCAN_API_KEY',
+    endpoint: 'https://pro-api.solscan.io/v2.0',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: true,
+    formulationRole: 'HOLDER_CONCENTRATION',
+    formulationNote: 'Fallback top-holder & token account distribution verification.',
+  },
+  {
+    id: 'onchain-moralis',
+    category: 'ON_CHAIN',
+    name: 'Moralis Solana Token & Holder API',
+    envVar: 'MORALIS_API_KEY',
+    endpoint: 'https://solana-gateway.moralis.io',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: true,
+    formulationRole: 'HOLDER_CONCENTRATION',
+    formulationNote: 'Multi-holder statistics and metadata fallback when keyed.',
+  },
+  {
+    id: 'onchain-bitquery',
+    category: 'ON_CHAIN',
+    name: 'Bitquery Solana DEX GraphQL',
+    envVar: 'BITQUERY_API_KEY',
+    endpoint: 'https://streaming.bitquery.io/eap',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: false,
+    formulationRole: 'LIQUIDITY_MOMENTUM',
+    formulationNote: 'Optional DEX trade GraphQL analytics feed (when key configured).',
+  },
+  {
+    id: 'onchain-vybe',
+    category: 'ON_CHAIN',
+    name: 'Vybe Network Whale & PnL Feed',
+    envVar: 'VYBE_API_KEY',
+    endpoint: 'https://api.vybenetwork.xyz',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: true,
+    formulationRole: 'SMART_MONEY',
+    formulationNote: 'Whale wallet balance & PnL risk corroboration when keyed.',
+  },
+  {
+    id: 'onchain-gmgn-api',
+    category: 'ON_CHAIN',
+    name: 'GMGN Smart-Money & Insider Signals',
+    envVar: 'GMGN_API_KEY',
+    endpoint: 'https://gmgn.ai/defi/quotation/v1',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: true,
+    formulationRole: 'SMART_MONEY',
+    formulationNote: 'Insider/smart-money concentration flags when keyed.',
+  },
+  {
+    id: 'onchain-gmgn-signer',
+    category: 'ON_CHAIN',
+    name: 'GMGN Ed25519 Signing Key',
+    envVar: 'GMGN_PRIVATE_KEY',
+    endpoint: 'server-env://ed25519-gmgn',
+    authMode: 'LOCAL_SIGNER',
+    lockedEnvOnly: true,
+    usedInScoring: false,
+    formulationRole: 'SMART_MONEY',
+    formulationNote: 'Strictly server-env Ed25519 signer for authenticated gmgn.ai requests.',
+  },
+
+  // 3. DEX & Forensics (7 channels)
+  {
+    id: 'dex-dexscreener',
+    category: 'DEX_FORENSICS',
+    name: 'DEXScreener Solana AMM Oracle',
+    endpoint: 'https://api.dexscreener.com/latest/dex',
+    authMode: 'PUBLIC_REST',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'LIQUIDITY_MOMENTUM',
+    formulationNote: 'Live liquidity USD, 24h volume, pair count, price & boosts feed momentum score.',
+  },
+  {
+    id: 'dex-geckoterminal',
+    category: 'DEX_FORENSICS',
+    name: 'GeckoTerminal Solana Pool Scanner',
+    endpoint: 'https://api.geckoterminal.com/api/v2/networks/solana',
+    authMode: 'PUBLIC_REST',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'LIQUIDITY_MOMENTUM',
+    formulationNote: 'Pool reserve USD & 24h buy/sell activity cross-check.',
+  },
+  {
+    id: 'dex-raydium-v3',
+    category: 'DEX_FORENSICS',
+    name: 'Raydium v3 AMM & LaunchLab API',
+    endpoint: 'https://api-v3.raydium.io',
+    authMode: 'PUBLIC_REST',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'LIQUIDITY_MOMENTUM',
+    formulationNote: 'Active Raydium AMM/CLMM/LaunchLab pool count & top pool TVL.',
+  },
+  {
+    id: 'dex-rugcheck',
+    category: 'DEX_FORENSICS',
+    name: 'RugCheck V1 Authority Forensics',
+    envVar: 'RUGCHECK_API_KEY',
+    endpoint: 'https://api.rugcheck.xyz/v1',
+    authMode: 'PUBLIC_REST',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'AUTHORITY_FORENSICS',
+    formulationNote: 'Live authority/rug forensics summary feeding safety penalties (public + optional key).',
+  },
+  {
+    id: 'dex-jupiter',
+    category: 'DEX_FORENSICS',
+    name: 'Jupiter Price & Ultra Swap Router',
+    envVar: 'JUPITER_API_KEY',
+    endpoint: 'https://api.jup.ag/price/v2',
+    authMode: 'HTTPS_KEY',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'LIQUIDITY_MOMENTUM',
+    formulationNote: 'Spot USD price oracle cross-check (public fallback or JUPITER_API_KEY).',
+  },
+  {
+    id: 'dex-bubblemaps',
+    category: 'DEX_FORENSICS',
+    name: 'Bubblemaps Cabal Cluster Graph',
+    envVar: 'BUBBLEMAPS_API_KEY',
+    endpoint: 'https://api-legacy.bubblemaps.io',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: true,
+    formulationRole: 'HOLDER_CONCENTRATION',
+    formulationNote: 'Linked-wallet cluster risk adjustment when keyed.',
+  },
+  {
+    id: 'dex-goplus',
+    category: 'DEX_FORENSICS',
+    name: 'GoPlus Solana Token Security',
+    envVar: 'GOPLUS_API_KEY',
+    endpoint: 'https://api.gopluslabs.io/api/v1/solana',
+    authMode: 'PUBLIC_REST',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'AUTHORITY_FORENSICS',
+    formulationNote: 'SPL security audit flags (mintable/freezable/closable/mutable metadata).',
+  },
+
+  // 4. Social & Narrative Harvesting (5 channels)
+  {
+    id: 'social-x-v2',
+    category: 'SOCIAL_NARRATIVE',
+    name: 'X (Twitter) v2 Cashtag Stream',
+    envVar: 'X_BEARER_TOKEN',
+    endpoint: 'https://api.x.com/2/tweets/search/recent',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: false,
+    formulationRole: 'SOCIAL_VELOCITY',
+    formulationNote: 'Cashtag mention velocity when X_BEARER_TOKEN is configured.',
+  },
+  {
+    id: 'social-telegram',
+    category: 'SOCIAL_NARRATIVE',
+    name: 'Telegram Trench Call Harvester',
+    envVar: 'TELEGRAM_BOT_TOKEN',
+    endpoint: 'https://api.telegram.org',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: false,
+    formulationRole: 'SOCIAL_VELOCITY',
+    formulationNote: 'Channel call ingestion when bot token is configured.',
+  },
+  {
+    id: 'social-discord',
+    category: 'SOCIAL_NARRATIVE',
+    name: 'Discord Alpha Server Relay',
+    envVar: 'DISCORD_BOT_TOKEN',
+    endpoint: 'https://discord.com/api/v10',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: false,
+    formulationRole: 'SOCIAL_VELOCITY',
+    formulationNote: 'Relay alpha alerts when Discord bot token is configured.',
+  },
+  {
+    id: 'social-lunarcrush',
+    category: 'SOCIAL_NARRATIVE',
+    name: 'LunarCrush Social Velocity',
+    envVar: 'LUNARCRUSH_API_KEY',
+    endpoint: 'https://lunarcrush.com/api4/public',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: false,
+    formulationRole: 'SOCIAL_VELOCITY',
+    formulationNote: 'Social dominance & galaxy score context when keyed.',
+  },
+  {
+    id: 'social-cryptopanic',
+    category: 'SOCIAL_NARRATIVE',
+    name: 'CryptoPanic Catalyst Feed',
+    envVar: 'CRYPTOPANIC_API_KEY',
+    endpoint: 'https://cryptopanic.com/api/developer/v2',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: false,
+    formulationRole: 'SOCIAL_VELOCITY',
+    formulationNote: 'News catalyst sentiment feed when keyed.',
+  },
+
+  // 5. Execution & MEV Relays (4 channels)
+  {
+    id: 'exec-helius-sender',
+    category: 'EXECUTION_MEV',
+    name: 'Helius Sender Fast-Land Relay',
+    envVar: 'HELIUS_API_KEY',
+    endpoint: 'https://sender.helius-rpc.com/fast',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: false,
+    formulationRole: 'EXECUTION_RELAY',
+    formulationNote: 'Staked fast-land submission relay (reuses HELIUS_API_KEY).',
+  },
+  {
+    id: 'exec-jito',
+    category: 'EXECUTION_MEV',
+    name: 'Jito Block Engine MEV Bundle',
+    envVar: 'JITO_AUTH_KEY',
+    endpoint: 'https://mainnet.block-engine.jito.wtf',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: false,
+    formulationRole: 'EXECUTION_RELAY',
+    formulationNote: 'MEV bundle relay endpoint status when JITO_AUTH_KEY is set.',
+  },
+  {
+    id: 'exec-bloxroute',
+    category: 'EXECUTION_MEV',
+    name: 'bloXroute Solana Trader API',
+    envVar: 'BLOXROUTE_AUTH_HEADER',
+    endpoint: 'https://ny.solana.dex.blxrbdn.com',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: false,
+    formulationRole: 'EXECUTION_RELAY',
+    formulationNote: 'Low-latency Trader API relay when auth header is configured.',
+  },
+  {
+    id: 'exec-hot-wallet',
+    category: 'EXECUTION_MEV',
+    name: 'Autonomous Execution Hot-Wallet',
+    envVar: 'SOLANA_HOT_WALLET_PRIVATE_KEY',
+    endpoint: 'server-env://solana-hot-wallet',
+    authMode: 'LOCAL_SIGNER',
+    lockedEnvOnly: true,
+    usedInScoring: false,
+    formulationRole: 'EXECUTION_RELAY',
+    formulationNote: 'Locked strictly to server environment secrets; never exposed to UI.',
+  },
+
+  // 6. AI & Alerts (2 channels)
+  {
+    id: 'ai-gemini',
+    category: 'AI_ALERTS',
+    name: 'Gemini Narrative & Strategist AI',
+    envVar: 'GEMINI_API_KEY',
+    endpoint: 'https://generativelanguage.googleapis.com',
+    authMode: 'HTTPS_KEY',
+    lockedEnvOnly: true,
+    usedInScoring: false,
+    formulationRole: 'NARRATIVE_AI',
+    formulationNote: 'Locked strictly to server environment secrets; tracked for readiness only.',
+  },
+  {
+    id: 'ai-external-llm',
+    category: 'AI_ALERTS',
+    name: 'External AI LLM Governance Key',
+    envVar: 'EXTERNAL_AI_API_KEY',
+    endpoint: 'https://api.openai.com/v1',
+    authMode: 'HTTPS_KEY',
+    usedInScoring: false,
+    formulationRole: 'GOVERNANCE',
+    formulationNote: 'Optional external OpenAI/Claude/DeepSeek/custom HTTPS or /ws/ai-governance slot.',
+  },
+
+  // 7. Extra Public Discovery Scrape Feeds (5 feeds, no key required)
+  {
+    id: 'disc-pumpfun-live',
+    category: 'PUBLIC_DISCOVERY',
+    name: 'Pump.fun Live Launches',
+    endpoint: 'https://frontend-api-v3.pump.fun/coins/currently-live?limit=20&offset=0&includeNsfw=false',
+    authMode: 'PUBLIC_REST',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'DISCOVERY_FEED',
+    formulationNote: 'Live launch mint discovery feed with market cap & bonding status.',
+  },
+  {
+    id: 'disc-dexscreener-boosts-latest',
+    category: 'PUBLIC_DISCOVERY',
+    name: 'DEXScreener Latest Boosts',
+    endpoint: 'https://api.dexscreener.com/token-boosts/latest/v1',
+    authMode: 'PUBLIC_REST',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'DISCOVERY_FEED',
+    formulationNote: 'Newly boosted Solana tokens for immediate safety & liquidity audit.',
+  },
+  {
+    id: 'disc-dexscreener-profiles-latest',
+    category: 'PUBLIC_DISCOVERY',
+    name: 'DEXScreener Latest Profiles',
+    endpoint: 'https://api.dexscreener.com/token-profiles/latest/v1',
+    authMode: 'PUBLIC_REST',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'DISCOVERY_FEED',
+    formulationNote: 'Fresh token profiles published on Solana AMMs.',
+  },
+  {
+    id: 'disc-dexscreener-boosts-top',
+    category: 'PUBLIC_DISCOVERY',
+    name: 'DEXScreener Top Boosts',
+    endpoint: 'https://api.dexscreener.com/token-boosts/top/v1',
+    authMode: 'PUBLIC_REST',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'DISCOVERY_FEED',
+    formulationNote: 'Highest active boost conviction tokens on Solana.',
+  },
+  {
+    id: 'disc-rugcheck-recent',
+    category: 'PUBLIC_DISCOVERY',
+    name: 'RugCheck Recent Tokens',
+    endpoint: 'https://api.rugcheck.xyz/v1/stats/recent',
+    authMode: 'PUBLIC_REST',
+    preWiredPublic: true,
+    usedInScoring: true,
+    formulationRole: 'DISCOVERY_FEED',
+    formulationNote: 'Recently scanned Solana tokens with initial RugCheck risk scores.',
+  },
+];
+
+export const PUBLIC_DISCOVERY_FEEDS = DATA_SOURCE_REGISTRY.filter(
+  (s) => s.category === 'PUBLIC_DISCOVERY'
+);
+
+export const RPC_POOL_SLOTS = DATA_SOURCE_REGISTRY.filter(
+  (s) => s.category === 'RPC_POOL'
+);
